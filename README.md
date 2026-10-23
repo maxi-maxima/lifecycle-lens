@@ -87,7 +87,7 @@ npx github:maxi-maxima/lifecycle-lens scan . --json
 | --- | --- |
 | `network` | `curl`, `wget`, `Invoke-WebRequest`, or `http(s)://` |
 | `pipe-to-shell` | pipe into `bash`, `sh`, `pwsh`, `powershell`, or `cmd` |
-| `inline-exec` | `node -e`, `python -e`, `ruby -e`, shell inline execution |
+| `inline-exec` | `node -e`, `python -c`, `ruby -e`, shell `-c`, or PowerShell inline execution |
 | `chmod-exec` | `chmod +x` |
 | `destructive` | `rm -rf` or recursive PowerShell deletion |
 | `nested-install` | npm/pnpm/yarn install commands inside scripts |

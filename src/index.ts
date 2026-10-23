@@ -146,7 +146,12 @@ function riskTagsFor(command: string): string[] {
   const tags = new Set<string>();
   if (/\b(curl|wget|Invoke-WebRequest|iwr)\b/i.test(command) || /https?:\/\//i.test(command)) tags.add("network");
   if (/\|\s*(bash|sh|zsh|pwsh|powershell|cmd)\b/i.test(command)) tags.add("pipe-to-shell");
-  if (/\b(node|python|python3|ruby|perl|bash|sh|pwsh|powershell)\s+-e\b/i.test(command)) tags.add("inline-exec");
+  if (
+    /\b(?:node|ruby|perl)\s+-e\b/.test(command) ||
+    /\b(?:python|python3|bash|sh|zsh)\s+-c\b/.test(command) ||
+    /\b(?:pwsh|powershell)\s+-(?:c|command|e|encodedcommand)\b/i.test(command)
+  )
+    tags.add("inline-exec");
   if (/\bchmod\s+\+x\b/i.test(command)) tags.add("chmod-exec");
   if (/\brm\s+-rf\b|\bRemove-Item\b.*\b-Recurse\b/i.test(command)) tags.add("destructive");
   if (/\bnpm\s+(install|i)\b|\bpnpm\s+(install|add)\b|\byarn\s+add\b/i.test(command)) tags.add("nested-install");

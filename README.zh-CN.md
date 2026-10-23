@@ -83,7 +83,7 @@ npx github:maxi-maxima/lifecycle-lens scan . --json
 | --- | --- |
 | `network` | `curl`、`wget`、`Invoke-WebRequest` 或 `http(s)://` |
 | `pipe-to-shell` | 管道到 `bash`、`sh`、`pwsh`、`powershell` 或 `cmd` |
-| `inline-exec` | `node -e`、`python -e`、`ruby -e`、shell 内联执行 |
+| `inline-exec` | `node -e`、`python -c`、`ruby -e`、shell `-c` 或 PowerShell 内联执行 |
 | `chmod-exec` | `chmod +x` |
 | `destructive` | `rm -rf` 或 PowerShell 递归删除 |
 | `nested-install` | 脚本中再次调用 npm/pnpm/yarn install |
